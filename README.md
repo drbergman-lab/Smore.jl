@@ -17,6 +17,22 @@ Smore is a Julia port and generalization of [SMoReParS](https://github.com/drber
 | `SmoreFit` | Build posterior distributions on CM parameter space given data + SM UQ |
 | `SmoreGSA` | Sensitivity analysis of SM outputs; lift sensitivity to CM parameter space |
 
+## Installation
+
+Smore requires Julia 1.10.10 or later. It is registered in the [BergmanLabRegistry](https://github.com/drbergman-lab/BergmanLabRegistry), which you add once per Julia installation together with Julia's General registry (Julia adds General by itself only when no other registry is installed). In the Julia REPL, press `]` to enter the package manager, then run:
+
+```
+pkg> registry add General
+pkg> registry add https://github.com/drbergman-lab/BergmanLabRegistry
+pkg> add Smore
+```
+
+`add Smore` installs SmoreBase.jl, SmoreFit.jl and SmoreGSA.jl with it. Optional packages, added the same way:
+
+- `OrdinaryDiffEq` — needed for `ODESurrogateModel`, as in the Quick Start below.
+- `PhysiCellModelManager` — needed to read PhysiCell output directly.
+- `Plots` — activates the plot recipes for SmoreBase and SmoreGSA results.
+
 ## Quick Start
 
 ```julia

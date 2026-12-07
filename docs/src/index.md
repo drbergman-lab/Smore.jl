@@ -29,7 +29,7 @@ Smore.jl loads SmoreBase.jl, SmoreFit.jl and SmoreGSA.jl with one `using Smore`:
 
 ## Installation
 
-Smore requires Julia 1.10.10 or later. It is registered in the [BergmanLabRegistry](https://github.com/drbergman-lab/BergmanLabRegistry), which you add once per Julia installation. In the Julia REPL, press `]` to reach the `pkg>` prompt, then run the lines below. The first line is needed only on a new Julia installation, which does not yet have Julia's General registry.
+Smore.jl requires Julia 1.10.10 or later. It is registered in the [BergmanLabRegistry](https://github.com/drbergman-lab/BergmanLabRegistry), which you add once per Julia installation. In the Julia REPL, press `]` to reach the `pkg>` prompt, then run the lines below. The first line is needed only on a new Julia installation, which does not yet have Julia's General registry.
 
 ```
 pkg> registry add General
@@ -41,7 +41,7 @@ pkg> add Smore
 
 - `OrdinaryDiffEq` — needed for `ODESurrogateModel`.
 - `PhysiCellModelManager` — needed to read PhysiCell output directly.
-- `Plots` — activates the plot recipes for SmoreBase and SmoreGSA results.
+- `Plots` — activates the plot recipes for SmoreBase.jl and SmoreGSA.jl results.
 
 ## First example
 

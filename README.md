@@ -7,7 +7,7 @@
 
 Smore.jl loads the three packages of the Smore pipeline with one `using Smore`. A surrogate model (SM) is a small, fast model fitted to the output of a slow complex model (CM), such as an agent-based model. The packages fit the SM to CM output, measure how well its parameters are determined, and use that to find the CM parameter sets that agree with real-world data and the CM parameters that the output is sensitive to.
 
-Smore is a Julia port and generalization of [SMoReParS](https://github.com/drbergman/SMoReParS) (MATLAB).
+Smore.jl is a Julia port and generalization of [SMoReParS](https://github.com/drbergman/SMoReParS) (MATLAB).
 
 The pipeline: CM output and data → fit the SM (SmoreBase.jl) → profile the SM parameters (SmoreBase.jl) → posterior on CM parameters (SmoreFit.jl) or sensitivity (SmoreGSA.jl).
 
@@ -21,7 +21,7 @@ Smore.jl defines no functions of its own. Each of the three packages is register
 
 ## Installation
 
-Smore requires Julia 1.10.10 or later. It is registered in the [BergmanLabRegistry](https://github.com/drbergman-lab/BergmanLabRegistry), which you add once per Julia installation. In the Julia REPL, press `]` to reach the `pkg>` prompt, then run the lines below. The first line is needed only on a new Julia installation, which does not yet have Julia's General registry.
+Smore.jl requires Julia 1.10.10 or later. It is registered in the [BergmanLabRegistry](https://github.com/drbergman-lab/BergmanLabRegistry), which you add once per Julia installation. In the Julia REPL, press `]` to reach the `pkg>` prompt, then run the lines below. The first line is needed only on a new Julia installation, which does not yet have Julia's General registry.
 
 ```
 pkg> registry add General
@@ -33,7 +33,7 @@ pkg> add Smore
 
 - `OrdinaryDiffEq` — needed for `ODESurrogateModel`, as in the Quick Start below.
 - `PhysiCellModelManager` — needed to read PhysiCell output directly.
-- `Plots` — activates the plot recipes for SmoreBase and SmoreGSA results.
+- `Plots` — activates the plot recipes for SmoreBase.jl and SmoreGSA.jl results.
 
 ## Quick Start
 

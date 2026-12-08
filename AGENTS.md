@@ -15,7 +15,7 @@ conventions are in [CLAUDE.md](CLAUDE.md). This file holds the commands, paths a
 | `src/Smore.jl` | The module. No export list: `@reexport` forwards every export of the three packages. |
 | `Project.toml` | `[deps]` and `[compat]` for `SmoreBase`, `SmoreFit`, `SmoreGSA`, `Reexport`. |
 | `test/runtests.jl` | One test set, `"Smore"`. |
-| `docs/make.jl` | Documentation build. Includes `docs/journal.jl` and `docs/reexports.jl`. |
+| `docs/make.jl` | Documentation build. Includes `docs/tiercheck.jl` and `docs/reexports.jl`. |
 | `docs/src/man/pipeline.md` | End-to-end example. Every block is run at build time. |
 | `docs/src/api.md` | The `Smore` docstring and generated tables of re-exported names. |
 | `docs/src/dev/architecture.md` | File map, invariants, how to make the common change. |
@@ -37,8 +37,8 @@ julia --project=docs docs/make.jl
 julia --project=docs -e 'using Documenter, Smore; DocMeta.setdocmeta!(Smore, :DocTestSetup, :(using Smore); recursive=true); doctest(Smore)'
 ```
 
-A clean documentation build prints no warning except `Skipping deployment`. It regenerates
-`docs/src/dev/journal.md`, which is committed; `docs/build/` and `docs/Manifest.toml` are not.
+A clean documentation build prints no warning except `Skipping deployment`. `docs/build/` and
+`docs/Manifest.toml` are not committed.
 On Julia 1.11 and later the set-up line also adds a `[sources]` table with the absolute path of
 the checkout to `docs/Project.toml`. Never commit it: run `git checkout docs/Project.toml` after
 set-up (or remove the table before committing a deliberate change to that file).
@@ -57,14 +57,11 @@ julia --project=docs -e 'using Smore; println(pathof(SmoreBase)); println(pathof
   requests.
 - Do not `Pkg.develop` `SmoreBase`, `SmoreFit` or `SmoreGSA` into `docs/`. The documentation is built
   against their registered versions.
-- Do not edit `docs/src/dev/journal.md`. Edit the `!!! tierjournal` blocks on the other pages;
-  `docs/journal.jl` regenerates the file.
-- Keep only `architecture.md` and `journal.md` under `docs/src/dev/`.
-- `docs/src/assets/tiers.css`, `docs/src/assets/tiers.js` and `docs/journal.jl` are identical in
+- Keep only `architecture.md` under `docs/src/dev/`.
+- `docs/src/assets/tiers.css`, `docs/src/assets/tiers.js` and `docs/tiercheck.jl` are identical in
   the five repositories of the family. Do not change them in this one alone.
-- In `docs/src/`, tier blocks run `tierbrief`, `tierfull`, the code, `tierdev`, `tierjournal`,
-  and no code block goes inside a tier block. Only `tierjournal` takes a title, which starts
-  with an ISO date.
+- In `docs/src/`, tier blocks run `tierbrief`, `tierfull`, the code, `tierdev`, and no code
+  block goes inside a tier block. `docs/tiercheck.jl` warns when the order is broken.
 - The Installation section is the same text in `README.md` and `docs/src/index.md`, and the
   same form in all five repositories.
 
@@ -75,8 +72,8 @@ julia --project=docs -e 'using Smore; println(pathof(SmoreBase)); println(pathof
   threshold". Package names carry ".jl" in prose.
 - Links to another package's site are absolute URLs under
   `https://drbergman-lab.github.io/<Package>.jl/stable/`.
-- Code, Brief and Full tiers describe the package as it is now. History goes in `tierjournal`
-  blocks, with a date that can be sourced from `git log` or a merged pull request.
+- Every tier (Code, Brief, Full, Dev) describes the package as it is now. History stays in
+  `git log` and the pull requests, not on the site.
 
 ## Sharp edges
 

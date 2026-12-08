@@ -1,7 +1,7 @@
 using Smore
 using Documenter
+using DocumenterTiers
 
-include("tiercheck.jl")   # warns when tier blocks are out of order or unknown
 include("reexports.jl")   # reexportTable, used by docs/src/api.md; checks the re-exports
 
 DocMeta.setdocmeta!(Smore, :DocTestSetup, :(using Smore); recursive=true)
@@ -14,7 +14,7 @@ makedocs(;
     format=Documenter.HTML(;
         canonical="https://drbergman-lab.github.io/Smore.jl",
         edit_link="main",
-        assets=["assets/tiers.css", "assets/tiers.js"],
+        assets=tierAssets(@__DIR__),   # also checks the tier blocks of every page
     ),
     pages=[
         "Home" => "index.md",

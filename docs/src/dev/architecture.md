@@ -52,7 +52,7 @@ Which versions can be installed is set by `[compat]` in `Project.toml`. That sec
 - **The depth selector comes from [DocumenterTiers.jl](https://github.com/drbergman-lab/DocumenterTiers.jl), a dependency of the documentation environment.** `tierAssets(@__DIR__)` in `docs/make.jl` writes `docs/src/assets/tiers.css` and `docs/src/assets/tiers.js` when the docs are built, returns them as the site's assets, and checks every page's tier blocks: it warns when blocks are out of order (brief, full, dev) or use an unknown tier name. Do not add copies of the selector's files to this repository; a change to the selector is made in DocumenterTiers.jl.
 
 !!! tierdev
-    `.github/workflows/CompatHelper.yml` passes the BergmanLabRegistry to `CompatHelper.main` as well as General. SmoreBase.jl, SmoreFit.jl and SmoreGSA.jl are registered in the BergmanLabRegistry, so a CompatHelper workflow that reads only General proposes no compat bumps for them.
+    `.github/workflows/CompatHelper.yml` passes the BergmanLabRegistry to `CompatHelper.main` as well as General. SmoreBase.jl, SmoreFit.jl and SmoreGSA.jl are registered in the BergmanLabRegistry, so a CompatHelper workflow that reads only General proposes no compat bumps for them. It also passes `subdirs = ["", "docs"]`, so that `docs/Project.toml` is read as well as the root `Project.toml`: DocumenterTiers.jl is a dependency of the documentation environment only.
 
 ## Tests
 

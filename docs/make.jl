@@ -8,6 +8,7 @@ DocMeta.setdocmeta!(Smore, :DocTestSetup, :(using Smore); recursive=true)
 
 makedocs(;
     modules=[Smore],
+    repo=Remotes.GitHub("drbergman-lab", "Smore.jl"),   # source links need no GitHub `origin`
     authors="Daniel Bergman <danielrbergman@gmail.com> and contributors",
     sitename="Smore.jl",
     format=Documenter.HTML(;

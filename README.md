@@ -84,12 +84,12 @@ The [end-to-end pipeline](https://drbergman-lab.github.io/Smore.jl/stable/man/pi
 
 ---
 
-## Implementation Status
+## Roadmap
 
-Smore.jl has no pipeline features of its own beyond loading the three packages (see [PRD.md](PRD.md)). Each package tracks its own implementation status:
+Smore.jl has no pipeline features of its own beyond loading the three packages (see [PRD.md](PRD.md)). Each package lists what remains to be built:
 
-| Package | Status |
+| Package | What remains |
 |---|---|
 | SmoreBase.jl | [Roadmap in the SmoreBase.jl README](https://github.com/drbergman-lab/SmoreBase.jl#roadmap) |
-| SmoreFit.jl | [Implementation Status in the SmoreFit.jl README](https://github.com/drbergman-lab/SmoreFit.jl#implementation-status) |
+| SmoreFit.jl | [Roadmap in the SmoreFit.jl README](https://github.com/drbergman-lab/SmoreFit.jl#roadmap) |
 | SmoreGSA.jl | [What is not implemented yet](https://drbergman-lab.github.io/SmoreGSA.jl/stable/man/status/), in the SmoreGSA.jl documentation |

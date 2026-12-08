@@ -15,7 +15,8 @@ conventions are in [CLAUDE.md](CLAUDE.md). This file holds the commands, paths a
 | `src/Smore.jl` | The module. No export list: `@reexport` forwards every export of the three packages. |
 | `Project.toml` | `[deps]` and `[compat]` for `SmoreBase`, `SmoreFit`, `SmoreGSA`, `Reexport`. |
 | `test/runtests.jl` | One test set, `"Smore"`. |
-| `docs/make.jl` | Documentation build. Includes `docs/tiercheck.jl` and `docs/reexports.jl`. |
+| `docs/make.jl` | Documentation build. Includes `docs/reexports.jl`; takes the depth selector from DocumenterTiers.jl through `tierAssets(@__DIR__)`. |
+| `docs/Project.toml` | Documentation environment, including `DocumenterTiers`. |
 | `docs/src/man/pipeline.md` | End-to-end example. Every block is run at build time. |
 | `docs/src/api.md` | The `Smore` docstring and generated tables of re-exported names. |
 | `docs/src/dev/architecture.md` | File map, invariants, how to make the common change. |
@@ -57,11 +58,20 @@ julia --project=docs -e 'using Smore; println(pathof(SmoreBase)); println(pathof
   requests.
 - Do not `Pkg.develop` `SmoreBase`, `SmoreFit` or `SmoreGSA` into `docs/`. The documentation is built
   against their registered versions.
-- Keep only `architecture.md` under `docs/src/dev/`.
-- `docs/src/assets/tiers.css`, `docs/src/assets/tiers.js` and `docs/tiercheck.jl` are identical in
-  the five repositories of the family. Do not change them in this one alone.
+- `docs/src/dev/architecture.md` is hidden from the sidebar below Dev depth by the default
+  `gates` keyword of `tierAssets` (`"dev/architecture" => :dev`), which matches sidebar links
+  whose URL contains `/dev/architecture`. Any other Dev-only page needs its own entry in `gates`
+  (a `gates` list passed in `docs/make.jl` is used instead of the default, so keep `"dev/architecture" => :dev` in the list);
+  without one it shows at every depth. Gate pages, never the `dev` directory: the development
+  version of the site is deployed under a URL containing `/dev/`.
+- The depth selector comes from DocumenterTiers.jl
+  (<https://github.com/drbergman-lab/DocumenterTiers.jl>). `tierAssets(@__DIR__)` in
+  `docs/make.jl` writes `docs/src/assets/tiers.css` and `docs/src/assets/tiers.js` at every
+  build (both git-ignored) and returns them as the site's assets. Do not add copies of the
+  selector's files to this repository; a change to the selector is made in DocumenterTiers.jl.
 - In `docs/src/`, tier blocks run `tierbrief`, `tierfull`, the code, `tierdev`, and no code
-  block goes inside a tier block. `docs/tiercheck.jl` warns when the order is broken.
+  block goes inside a tier block. `tierAssets` checks every page at build time and warns when
+  blocks are out of order (brief, full, dev) or use an unknown tier name.
 - The Installation section is the same text in `README.md` and `docs/src/index.md`, and the
   same form in all five repositories.
 

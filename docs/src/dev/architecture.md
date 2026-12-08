@@ -9,16 +9,14 @@ Where to make a change in Smore.jl, and which changes belong in another reposito
 | `src/Smore.jl` | The whole package: the module docstring and three `@reexport using` lines. |
 | `Project.toml` | The dependencies `SmoreBase`, `SmoreFit`, `SmoreGSA` and `Reexport`, and the `[compat]` entry for each. |
 | `test/runtests.jl` | A check that the module loads and that the three packages are reachable through it. |
-| `docs/make.jl` | The documentation build. Includes `docs/tiercheck.jl` and `docs/reexports.jl` first. |
-| `docs/tiercheck.jl` | Warns when tier blocks on a page are out of order or use an unknown tier name. |
+| `docs/make.jl` | The documentation build. Includes `docs/reexports.jl` first, and passes `tierAssets(@__DIR__)` from DocumenterTiers.jl as the site's assets. |
 | `docs/reexports.jl` | `reexportTable`, which writes the tables on the API reference page, and `checkReexports`, which stops the build if a name is not re-exported. |
-| `docs/Project.toml` | The documentation environment: `Documenter`, `Smore`, `OrdinaryDiffEq` and `Random`. |
+| `docs/Project.toml` | The documentation environment: `Documenter`, `DocumenterTiers`, `Smore`, `OrdinaryDiffEq` and `Random`. |
 | `docs/src/index.md` | Home page. |
 | `docs/src/man/packages.md` | What each package does and how they connect. |
 | `docs/src/man/pipeline.md` | The end-to-end example, run at build time. |
 | `docs/src/api.md` | The `Smore` docstring and the generated lists of re-exported names. |
 | `docs/src/dev/architecture.md` | This page. |
-| `docs/src/assets/tiers.css`, `docs/src/assets/tiers.js` | The depth selector. Shared with the other four sites of the family. |
 | `.github/workflows/CI.yml` | Tests on three Julia versions, and the `docs` job that builds and deploys this site. |
 | `.github/workflows/CompatHelper.yml` | Opens a pull request when a dependency releases a version outside `[compat]`. |
 | `.github/workflows/TagBot.yml` | Tags a release after a version is registered in the BergmanLabRegistry. |
@@ -50,8 +48,8 @@ Which versions can be installed is set by `[compat]` in `Project.toml`. That sec
 - **A breaking release of a re-exported package is a breaking release of Smore.jl.** When a `[compat]` entry for `SmoreBase`, `SmoreFit` or `SmoreGSA` moves to a new breaking version, Smore.jl's own version takes a breaking bump as well (the minor version, while below 1.0). This holds when the change arrives in a CompatHelper pull request too. If it is not done, `Pkg.update` gives users of `using Smore` changed behaviour under a version number that promises none.
 - **`src/Smore.jl` has no export list.** Adding one would mean a new name in a package silently fails to appear. `docs/reexports.jl` stops the documentation build if any exported name of the three packages is missing from `Smore`.
 - **The documentation environment uses registered versions of the three packages.** Do not `Pkg.develop` them into `docs/`. The end-to-end example is evidence that the released packages work together only if it runs against the releases.
-- **Only `architecture.md` lives under `docs/src/dev/`.** The depth selector hides exactly that page from the sidebar below the Dev depth. Documenter.jl deploys the development version of the site under a URL that also contains `/dev/`, so the selector matches the file name and not the directory.
-- **`docs/src/assets/tiers.css`, `docs/src/assets/tiers.js` and `docs/tiercheck.jl` are the same files in all five repositories.** Change them in all five or not at all.
+- **A page is hidden from the sidebar below Dev depth only if it has an entry in `gates`.** The default `gates` keyword of `tierAssets`, `"dev/architecture" => :dev`, hides every sidebar link whose URL contains `/dev/architecture` while the reader is on a shallower depth (except while this page is the one being read), so the sidebar lists this page only at Dev. Any other Dev-only page needs its own entry in `gates` in `docs/make.jl`; without one it shows at every depth. A `gates` list passed there is used instead of the default, so it must include `"dev/architecture" => :dev`. Gate pages, never the `dev` directory: Documenter.jl deploys the development version of the site under a URL that also contains `/dev/`, so a gate `"dev" => :dev` would hide every page of that version.
+- **The depth selector comes from [DocumenterTiers.jl](https://github.com/drbergman-lab/DocumenterTiers.jl), a dependency of the documentation environment.** `tierAssets(@__DIR__)` in `docs/make.jl` writes `docs/src/assets/tiers.css` and `docs/src/assets/tiers.js` at every build, returns them as the site's assets, and checks every page's tier blocks: it warns when blocks are out of order (brief, full, dev) or use an unknown tier name. Do not add copies of the selector's files to this repository; a change to the selector is made in DocumenterTiers.jl.
 
 !!! tierdev
     `.github/workflows/CompatHelper.yml` passes the BergmanLabRegistry to `CompatHelper.main` as well as General. SmoreBase.jl, SmoreFit.jl and SmoreGSA.jl are registered in the BergmanLabRegistry, so a CompatHelper workflow that reads only General proposes no compat bumps for them.
@@ -71,7 +69,7 @@ julia --project=docs -e 'using Pkg; Pkg.develop(PackageSpec(path=pwd())); Pkg.in
 julia --project=docs docs/make.jl
 ```
 
-Run both from the repository root. The first line is needed once per checkout. On Julia 1.11 and later it also writes a `[sources]` table with the absolute path of the checkout into `docs/Project.toml`; do not commit that table (`git checkout docs/Project.toml` after the first line). The build runs the doctest in the `Smore` docstring and every `@example` block on the home page and the pipeline page; a failure in any of them fails the build. `docs/build/` and `docs/Manifest.toml` are ignored by git.
+Run both from the repository root. The first line is needed once per checkout. On Julia 1.11 and later it also writes a `[sources]` table with the absolute path of the checkout into `docs/Project.toml`; do not commit that table (`git checkout docs/Project.toml` after the first line). The build runs the doctest in the `Smore` docstring and every `@example` block on the home page and the pipeline page; a failure in any of them fails the build. `docs/build/`, `docs/Manifest.toml` and the two files `tierAssets` writes into `docs/src/assets/` are ignored by git.
 
 To run only the doctest:
 

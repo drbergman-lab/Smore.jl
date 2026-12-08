@@ -91,7 +91,7 @@ all(fit.converged)
 ```
 
 ```@example pipeline
-hcat(cm_sample.params[1:3, :], round.(fit.parameters[1:3, :]; digits = 3))   # cm_r, cm_K, r, K
+hcat(cm_sample.params[1:3, :], fit.parameters[1:3, :])   # cm_r, cm_K, r, K
 ```
 
 ## Profile the SM parameters
@@ -110,7 +110,7 @@ Compute a profile and a confidence interval (CI) for each SM parameter at every 
 
 ```@example pipeline
 uq = quantifyUncertainty(ProfileLikelihood(n_points = 25), problem, fit)
-[(pc.parameter_name, round(pc.ci_lower; digits = 3), round(pc.ci_upper; digits = 3))
+[(pc.parameter_name, pc.ci_lower, pc.ci_upper)
  for pc in uq[1].profiles]   # CIs at the first CM parameter set
 ```
 
@@ -143,7 +143,7 @@ count(post.accepted)   # number of accepted CM parameter sets, out of 25
 ```
 
 ```@example pipeline
-round.(scoreGrid(post); digits = 2)
+scoreGrid(post)
 ```
 
 !!! tierdev
@@ -166,7 +166,7 @@ Add the identifiability gate and set the acceptance threshold to the elbow thres
 ```@example pipeline
 post = buildPosterior(sm, obs, uq, cm_sample;
                       gate = IdentifiabilityMatchGate(), min_score = :elbow)
-round(post.min_score; digits = 3)   # the elbow threshold
+post.min_score   # the elbow threshold
 ```
 
 ```@example pipeline
@@ -188,7 +188,7 @@ Score a CM parameter set that was not simulated.
     The CI bounds of the surrounding CM parameter sets are interpolated to the requested one, and the interpolated box is scored against the data's box in the same way. This needs a `GridCMSample` and the `:box_overlap` or `:data_trace_in_box` bridge. Below, the CM parameter set the data came from is queried.
 
 ```@example pipeline
-round(posteriorScore(post, [0.62, 4.3]); digits = 3), inPosterior(post, [0.62, 4.3])
+posteriorScore(post, [0.62, 4.3]), inPosterior(post, [0.62, 4.3])
 ```
 
 ## Sensitivity
@@ -212,14 +212,14 @@ cm_prior = ParameterPrior([0.5, 3.6], [0.7, 4.8]; names = ["cm_r", "cm_K"])
 
 Random.seed!(1)
 sens = runSensitivity(EFAST(n_samples = 200), problem, uq, cm_sample, cm_prior)
-round.(sensitivity_S1(sens); digits = 3), round.(sensitivity_ST(sens); digits = 3)   # cm_r, cm_K
+sensitivity_S1(sens), sensitivity_ST(sens)   # cm_r, cm_K
 ```
 
 ```@example pipeline
 Random.seed!(1)
 early = runSensitivity(EFAST(n_samples = 200), problem, uq, cm_sample, cm_prior;
                        outputFn = prediction -> [prediction[4, 1]])
-round.(sensitivity_S1(early); digits = 3), round.(sensitivity_ST(early); digits = 3)
+sensitivity_S1(early), sensitivity_ST(early)
 ```
 
 !!! tierdev

@@ -26,7 +26,7 @@ Work in this repo is limited to:
 
 Feature work on SmoreBase, SmoreFit, or SmoreGSA belongs in their respective repos. Do **not** access or edit files in `SmoreExamples.jl` or any other repo.
 
-The sibling package `SmoreExamples.jl` holds worked examples and model-specific code. Do **not** add model-specific code to this repo.
+A sibling package `SmoreExamples.jl` holds worked examples and model-specific code. Do **not** add model-specific code to this repo.
 
 ### Worktree sessions
 

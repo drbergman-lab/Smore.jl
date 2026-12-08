@@ -101,7 +101,6 @@ A feature is complete when **all** of the following are true:
 
 ### Julia environment
 
-- Always run Julia with `--project=.`
 - Do not edit `Manifest.toml` or add/bump dependencies without explicit approval.
 
 ## Entry points
@@ -120,7 +119,7 @@ A feature is complete when **all** of the following are true:
 
 ## Commands
 
-Run all of them from the repository root.
+Run all of them from the repository root. The shell may set `JULIA_PROJECT`; always pass `--project` explicitly.
 
 ```
 # tests (there is one test set, so there is no single-test command)

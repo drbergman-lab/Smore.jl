@@ -7,12 +7,12 @@ Where to make a change in Smore.jl, and which changes belong in another reposito
 | Path | What lives there |
 |:---|:---|
 | `src/Smore.jl` | The whole package: the module docstring and three `@reexport using` lines. |
-| `Project.toml` | The dependencies SmoreBase, SmoreFit, SmoreGSA and Reexport, and the `[compat]` entry for each. |
+| `Project.toml` | The dependencies `SmoreBase`, `SmoreFit`, `SmoreGSA` and `Reexport`, and the `[compat]` entry for each. |
 | `test/runtests.jl` | A check that the module loads and that the three packages are reachable through it. |
 | `docs/make.jl` | The documentation build. Includes `docs/journal.jl` and `docs/reexports.jl` first. |
 | `docs/journal.jl` | Collects the `!!! tierjournal` blocks into `docs/src/dev/journal.md` and warns when tier blocks are out of order. |
 | `docs/reexports.jl` | `reexportTable`, which writes the tables on the API reference page, and `checkReexports`, which stops the build if a name is not re-exported. |
-| `docs/Project.toml` | The documentation environment: Documenter, Smore, OrdinaryDiffEq and Random. |
+| `docs/Project.toml` | The documentation environment: `Documenter`, `Smore`, `OrdinaryDiffEq` and `Random`. |
 | `docs/src/index.md` | Home page. |
 | `docs/src/man/packages.md` | What each package does and how they connect. |
 | `docs/src/man/pipeline.md` | The end-to-end example, run at build time. |
@@ -47,8 +47,8 @@ end
 Which versions can be installed is set by `[compat]` in `Project.toml`. That section is the only part of this repository that changes when the packages change.
 
 !!! tierjournal "2026-05-21 — One repository per package; Smore.jl keeps only the re-export"
-    Decided: SmoreBase, SmoreFit and SmoreGSA each moved to their own repository and are
-    registered separately. This repository keeps `src/Smore.jl`, `Project.toml`, CI and
+    Decided: SmoreBase.jl, SmoreFit.jl and SmoreGSA.jl each moved to their own repository
+    and are registered separately. This repository keeps `src/Smore.jl`, `Project.toml`, CI and
     documentation. Before this, from 2026-05-19, the three were sub-directories of this
     repository joined by a `[workspace]` in `Project.toml`, a layout chosen so that each
     could later be moved out without restructuring. Feature work and tests for the three
@@ -56,19 +56,20 @@ Which versions can be installed is set by `[compat]` in `Project.toml`. That sec
 
 ## Invariants
 
-- **A breaking release of a re-exported package is a breaking release of Smore.jl.** When a `[compat]` entry for SmoreBase, SmoreFit or SmoreGSA moves to a new breaking version, Smore's own version takes a breaking bump as well (the minor version, while below 1.0). This holds when the change arrives in a CompatHelper pull request too. If it is not done, `Pkg.update` gives users of `using Smore` changed behaviour under a version number that promises none.
+- **A breaking release of a re-exported package is a breaking release of Smore.jl.** When a `[compat]` entry for `SmoreBase`, `SmoreFit` or `SmoreGSA` moves to a new breaking version, Smore.jl's own version takes a breaking bump as well (the minor version, while below 1.0). This holds when the change arrives in a CompatHelper pull request too. If it is not done, `Pkg.update` gives users of `using Smore` changed behaviour under a version number that promises none.
 - **`src/Smore.jl` has no export list.** Adding one would mean a new name in a package silently fails to appear. `docs/reexports.jl` stops the documentation build if any exported name of the three packages is missing from `Smore`.
 - **The documentation environment uses registered versions of the three packages.** Do not `Pkg.develop` them into `docs/`. The end-to-end example is evidence that the released packages work together only if it runs against the releases.
-- **Only `architecture.md` and `journal.md` live under `docs/src/dev/`.** The depth selector hides exactly those two from the sidebar below the Dev and Journal depths. Documenter deploys the development version of the site under a URL that also contains `/dev/`, so the selector matches the two file names and not the directory.
+- **Only `architecture.md` and `journal.md` live under `docs/src/dev/`.** The depth selector hides exactly those two from the sidebar below the Dev and Journal depths. Documenter.jl deploys the development version of the site under a URL that also contains `/dev/`, so the selector matches the two file names and not the directory.
 - **`docs/src/assets/tiers.css`, `docs/src/assets/tiers.js` and `docs/journal.jl` are the same files in all five repositories.** Change them in all five or not at all.
 
 !!! tierjournal "2026-07-02 — A breaking sub-package release bumps Smore.jl too"
     SmoreBase.jl and SmoreFit.jl both released 0.4.0 with breaking changes. Because
     `@reexport` forwards their exports unchanged, those were breaking changes for anyone
     who writes `using Smore`. Decided: Smore.jl went from 0.3.0 to 0.4.0 with the new
-    compat entries, and the rule became standing practice. It was written into `PRD.md`
-    on 2026-11-12 (pull request #13), when `progress.md`, the only place it had been
-    recorded, was removed.
+    compat entries (pull request #7). Smore.jl had taken the same kind of bump when the
+    three packages' compat entries moved to 0.2 on 2026-06-23 (Smore.jl 0.2.0) and to 0.3
+    on 2026-07-01 (Smore.jl 0.3.0). The practice was first written down as a rule in
+    `PRD.md` on 2026-11-12 (pull request #13).
 
 !!! tierjournal "2026-10-26 — CompatHelper, not Dependabot, for Julia dependencies"
     Decided: add the upstream `CompatHelper.yml`, set to read the BergmanLabRegistry as
@@ -92,7 +93,7 @@ julia --project=docs -e 'using Pkg; Pkg.develop(PackageSpec(path=pwd())); Pkg.in
 julia --project=docs docs/make.jl
 ```
 
-Run both from the repository root. The first line is needed once per checkout. The build runs the doctest in the `Smore` docstring and every `@example` block on the home page and the pipeline page; a failure in any of them fails the build. `docs/build/` and `docs/Manifest.toml` are ignored by git.
+Run both from the repository root. The first line is needed once per checkout. On Julia 1.11 and later it also writes a `[sources]` table with the absolute path of the checkout into `docs/Project.toml`; do not commit that table (`git checkout docs/Project.toml` after the first line). The build runs the doctest in the `Smore` docstring and every `@example` block on the home page and the pipeline page; a failure in any of them fails the build. `docs/build/` and `docs/Manifest.toml` are ignored by git.
 
 To run only the doctest:
 
@@ -106,7 +107,7 @@ The site is deployed by the `docs` job of `.github/workflows/CI.yml` (`julia-act
     Decided: the site uses the depth selector (Code, Brief, Full, Dev, Journal) shared by
     the five packages of the family, with two departures from the stock setup. The
     selector's sidebar gate matches `/dev/architecture` in place of `/dev/`, because
-    Documenter serves the development version of the site under `/dev/`. And the site is
+    Documenter.jl serves the development version of the site under `/dev/`. And the site is
     still deployed by the existing `docs` job in `CI.yml`; a separate documentation
     workflow would deploy twice.
 

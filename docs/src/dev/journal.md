@@ -8,7 +8,7 @@
 Decided: the site uses the depth selector (Code, Brief, Full, Dev, Journal) shared by
 the five packages of the family, with two departures from the stock setup. The
 selector's sidebar gate matches `/dev/architecture` in place of `/dev/`, because
-Documenter serves the development version of the site under `/dev/`. And the site is
+Documenter.jl serves the development version of the site under `/dev/`. And the site is
 still deployed by the existing `docs` job in `CI.yml`; a separate documentation
 workflow would deploy twice.
 
@@ -80,9 +80,10 @@ the docstrings, and copies none of them.
 SmoreBase.jl and SmoreFit.jl both released 0.4.0 with breaking changes. Because
 `@reexport` forwards their exports unchanged, those were breaking changes for anyone
 who writes `using Smore`. Decided: Smore.jl went from 0.3.0 to 0.4.0 with the new
-compat entries, and the rule became standing practice. It was written into `PRD.md`
-on 2026-11-12 (pull request #13), when `progress.md`, the only place it had been
-recorded, was removed.
+compat entries (pull request #7). Smore.jl had taken the same kind of bump when the
+three packages' compat entries moved to 0.2 on 2026-06-23 (Smore.jl 0.2.0) and to 0.3
+on 2026-07-01 (Smore.jl 0.3.0). The practice was first written down as a rule in
+`PRD.md` on 2026-11-12 (pull request #13).
 
 *From [`dev/architecture.md`](architecture.md)*
 
@@ -98,8 +99,8 @@ notebook in SmoreExamples.jl, but it describes the pipeline as a whole
 
 ## 2026-05-21 — One repository per package; Smore.jl keeps only the re-export
 
-Decided: SmoreBase, SmoreFit and SmoreGSA each moved to their own repository and are
-registered separately. This repository keeps `src/Smore.jl`, `Project.toml`, CI and
+Decided: SmoreBase.jl, SmoreFit.jl and SmoreGSA.jl each moved to their own repository
+and are registered separately. This repository keeps `src/Smore.jl`, `Project.toml`, CI and
 documentation. Before this, from 2026-05-19, the three were sub-directories of this
 repository joined by a `[workspace]` in `Project.toml`, a layout chosen so that each
 could later be moved out without restructuring. Feature work and tests for the three

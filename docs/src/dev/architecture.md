@@ -77,7 +77,7 @@ To run only the doctest:
 julia --project=docs -e 'using Documenter, Smore; DocMeta.setdocmeta!(Smore, :DocTestSetup, :(using Smore); recursive=true); doctest(Smore)'
 ```
 
-The site is deployed by the `docs` job of `.github/workflows/CI.yml` (`julia-actions/julia-docdeploy`), on pushes to `main` and on tags.
+The site is deployed by the `docs` job of `.github/workflows/CI.yml` (`julia-actions/julia-docdeploy`), on pushes to `main` and on tags. A pull request from a branch of this repository gets a preview under `previews/PR<number>/` of the site (`push_preview=true` in `docs/make.jl`).
 
 !!! tierdev
     Do not add a separate documentation workflow such as `Documentation.yml`. The `docs` job of `CI.yml` already builds and deploys the site, so a second workflow would deploy it twice.

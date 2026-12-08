@@ -13,7 +13,7 @@ conventions are in [CLAUDE.md](CLAUDE.md). This file holds the commands, paths a
 | Path | What it is |
 |---|---|
 | `src/Smore.jl` | The module. No export list: `@reexport` forwards every export of the three packages. |
-| `Project.toml` | `[deps]` and `[compat]` for SmoreBase, SmoreFit, SmoreGSA, Reexport. |
+| `Project.toml` | `[deps]` and `[compat]` for `SmoreBase`, `SmoreFit`, `SmoreGSA`, `Reexport`. |
 | `test/runtests.jl` | One test set, `"Smore"`. |
 | `docs/make.jl` | Documentation build. Includes `docs/journal.jl` and `docs/reexports.jl`. |
 | `docs/src/man/pipeline.md` | End-to-end example. Every block is run at build time. |
@@ -39,6 +39,9 @@ julia --project=docs -e 'using Documenter, Smore; DocMeta.setdocmeta!(Smore, :Do
 
 A clean documentation build prints no warning except `Skipping deployment`. It regenerates
 `docs/src/dev/journal.md`, which is committed; `docs/build/` and `docs/Manifest.toml` are not.
+On Julia 1.11 and later the set-up line also adds a `[sources]` table with the absolute path of
+the checkout to `docs/Project.toml`. Never commit it: run `git checkout docs/Project.toml` after
+set-up (or remove the table before committing a deliberate change to that file).
 
 To check a name or keyword of a re-exported function, read the installed source:
 
@@ -48,13 +51,11 @@ julia --project=docs -e 'using Smore; println(pathof(SmoreBase)); println(pathof
 
 ## Invariants
 
-- Do not add functions, types or model-specific code here. They belong in SmoreBase.jl,
-  SmoreFit.jl, SmoreGSA.jl or SmoreExamples.jl.
 - Do not add an export list to `src/Smore.jl`.
-- When a `[compat]` entry for SmoreBase, SmoreFit or SmoreGSA moves to a new breaking version,
+- When a `[compat]` entry for `SmoreBase`, `SmoreFit` or `SmoreGSA` moves to a new breaking version,
   give Smore.jl a breaking version bump in the same change. This includes CompatHelper pull
   requests.
-- Do not `Pkg.develop` SmoreBase, SmoreFit or SmoreGSA into `docs/`. The documentation is built
+- Do not `Pkg.develop` `SmoreBase`, `SmoreFit` or `SmoreGSA` into `docs/`. The documentation is built
   against their registered versions.
 - Do not edit `docs/src/dev/journal.md`. Edit the `!!! tierjournal` blocks on the other pages;
   `docs/journal.jl` regenerates the file.

@@ -86,14 +86,10 @@ The [end-to-end pipeline](https://drbergman-lab.github.io/Smore.jl/stable/man/pi
 
 ## Implementation Status
 
-Each sub-package tracks its own implementation status — see their READMEs, linked below. This
-repo has no pipeline features of its own beyond the meta-package re-export (see PRD.md); keeping
-a duplicated checklist here went stale twice already (an already-shipped `SmoreFit` feature
-listed as not-yet-built, and a `SmoreGSA` item filed under the wrong heading), so it isn't
-maintained here anymore.
+Smore.jl has no pipeline features of its own beyond loading the three packages (see [PRD.md](PRD.md)). Each package tracks its own implementation status:
 
-| Sub-package | Implementation Status |
+| Package | Status |
 |---|---|
-| `SmoreBase` | [SmoreBase.jl README](https://github.com/drbergman-lab/SmoreBase.jl/blob/main/README.md#implementation-status) |
-| `SmoreFit`  | [SmoreFit.jl README](https://github.com/drbergman-lab/SmoreFit.jl/blob/main/README.md#implementation-status) |
-| `SmoreGSA`  | [SmoreGSA.jl README](https://github.com/drbergman-lab/SmoreGSA.jl/blob/main/README.md#implementation-status) |
+| SmoreBase.jl | [Roadmap in the SmoreBase.jl README](https://github.com/drbergman-lab/SmoreBase.jl#roadmap) |
+| SmoreFit.jl | [Implementation Status in the SmoreFit.jl README](https://github.com/drbergman-lab/SmoreFit.jl#implementation-status) |
+| SmoreGSA.jl | [What is not implemented yet](https://drbergman-lab.github.io/SmoreGSA.jl/stable/man/status/), in the SmoreGSA.jl documentation |

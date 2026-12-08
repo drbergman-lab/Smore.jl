@@ -2,20 +2,20 @@
 
 `using Smore` loads SmoreBase.jl, SmoreFit.jl and SmoreGSA.jl; this page says what each one does, which page of its documentation covers each task, and which objects pass from one package to the next.
 
-```julia
-using Smore                          # after `pkg> add Smore`
-using SmoreBase, SmoreFit, SmoreGSA  # the same names, after `pkg> add SmoreBase SmoreFit SmoreGSA`
-```
-
 !!! tierbrief
     The pipeline is: complex model (CM) output and data → fit the surrogate model (SM) (SmoreBase.jl) → profile the SM parameters (SmoreBase.jl) → posterior on CM parameters (SmoreFit.jl) or sensitivity (SmoreGSA.jl). SmoreFit.jl and SmoreGSA.jl each depend on SmoreBase.jl and not on each other.
 
 !!! tierfull
     Install Smore.jl when you want the whole pipeline. Install SmoreBase.jl with only SmoreFit.jl, or with only SmoreGSA.jl, when you need one branch: the names and their behaviour are the same either way, because Smore.jl adds nothing of its own.
 
-    Julia loads by name only the packages that were added to the environment. In an environment where only Smore was added, `using SmoreBase` fails and `using Smore` is the line to write. It also brings the module names into scope, so `SmoreBase.name` still reaches a name that SmoreBase.jl does not export.
+    Julia loads by name only the packages that were added to the environment. In an environment where only `Smore` was added, `using SmoreBase` fails and `using Smore` is the line to write. It also brings the module names into scope, so `SmoreBase.name` still reaches a name that SmoreBase.jl does not export.
 
     The guides for each function live in the documentation of the package that defines it. The tables below link to them.
+
+```julia
+using Smore                          # after `pkg> add Smore`
+using SmoreBase, SmoreFit, SmoreGSA  # the same names, after `pkg> add SmoreBase SmoreFit SmoreGSA`
+```
 
 ## SmoreBase.jl: fit the SM and profile its parameters
 
@@ -30,7 +30,7 @@ SmoreBase.jl holds the objects every analysis starts from, fits the SM to the CM
 | Profile the SM parameters | `quantifyUncertainty`, `ProfileLikelihood` | [Uncertainty](https://drbergman-lab.github.io/SmoreBase.jl/stable/man/uncertainty/) |
 | Sample SM parameters and predictions | `sampleSMParameters`, `sampleSMParametersInBounds`, `sampleSMPredictions` | [Sampling](https://drbergman-lab.github.io/SmoreBase.jl/stable/man/sampling/) |
 | Interpolate CI bounds between CM parameter sets | `LinearCIInterp`, `RBFCIInterp` | [CI interpolation](https://drbergman-lab.github.io/SmoreBase.jl/stable/man/ci_interpolation/) |
-| ODE SMs, PhysiCell output, plots | | [OrdinaryDiffEq](https://drbergman-lab.github.io/SmoreBase.jl/stable/ext/ode/), [PhysiCellModelManager](https://drbergman-lab.github.io/SmoreBase.jl/stable/ext/pcmm/), [Plotting](https://drbergman-lab.github.io/SmoreBase.jl/stable/ext/plotting/) |
+| ODE SMs, PhysiCell output, plots | | [OrdinaryDiffEq.jl](https://drbergman-lab.github.io/SmoreBase.jl/stable/ext/ode/), [PhysiCellModelManager.jl](https://drbergman-lab.github.io/SmoreBase.jl/stable/ext/pcmm/), [Plotting](https://drbergman-lab.github.io/SmoreBase.jl/stable/ext/plotting/) |
 | Your own data container or loss | `AbstractCMData`, `CustomLoss` | [Custom data](https://drbergman-lab.github.io/SmoreBase.jl/stable/extend/custom_data/), [Custom loss](https://drbergman-lab.github.io/SmoreBase.jl/stable/extend/custom_loss/) |
 
 !!! tierbrief
@@ -58,7 +58,7 @@ SmoreFit.jl takes the profiles of all CM parameter sets together with real-world
     `buildPosterior` fits and profiles the SM against the data, then gives each CM parameter set a score between 0 and 1 for how well its SM-parameter CIs overlap the data's. A CM parameter set is accepted when it passes the gate and its score is above `min_score`.
 
 !!! tierfull
-    The data are passed in the same kind of container as CM output, a `CMData` whose CM parameter set dimension has size one. `buildPosterior` runs the data through the same fit and profile as the CM output, so both sides are described by CIs of the same SM parameters, and comparing them needs no further CM runs.
+    The data are passed in the same kind of container as CM output, a `CMData` whose CM parameter set dimension has size one. `buildPosterior` fits and profiles the same SM against the data, with the SM prior of the CM-side fits (or of the `SMFitProblem` passed in their place), so both sides are described by CIs of the same SM parameters, and comparing them needs no further CM runs. The settings of the data-side profile come from the `profile_options` keyword (default `ProfileLikelihood()`), not from the profiles of the CM parameter sets.
 
     The default comparison (`bridge = :box_overlap` with `box_score = :jaccard`) treats each side's CIs as a box in SM-parameter space and scores the overlap of the two boxes: overlap volume divided by the volume of their union. The identifiability gate (`gate = IdentifiabilityMatchGate()`) additionally rejects a CM parameter set whose CIs are open where the data's are bounded, or bounded where the data's are open. `min_score = :elbow` sets the acceptance threshold to the elbow threshold of the scores that pass the gate.
 
@@ -103,7 +103,7 @@ Each row is an object that one step makes and a later step takes.
 !!! tierfull
     **Order of CM parameter sets.** A `GridCMSample` built from one vector per CM parameter lists every combination as a row of `cm_sample.params`, with the first CM parameter varying fastest. Fill the CM parameter set dimension of `CMData` in that same row order. Then the fitted parameters, the profiles, and the scores of the posterior are all in that order too.
 
-    **Grid or scattered.** Both `buildPosterior` and `runSensitivity` take the CM parameter sets as a `GridCMSample`, a `ScatteredCMSample`, or a plain matrix, which `CMSample` turns into a grid when its rows form one. Interpolation of CI bounds between CM parameter sets is implemented for a grid with `LinearCIInterp`. `buildPosterior` scores the sampled CM parameter sets for either layout and needs the grid only for `posteriorScore` and `inPosterior`. `runSensitivity` always interpolates, so it throws an error for a scattered sample.
+    **Grid or scattered.** Both `buildPosterior` and `runSensitivity` take the CM parameter sets as a `GridCMSample`, a `ScatteredCMSample`, or a plain matrix, which `CMSample` turns into a grid when its rows form one. Interpolation of CI bounds between CM parameter sets is implemented for a grid with `LinearCIInterp`. `buildPosterior` scores the sampled CM parameter sets for either layout and needs the grid only for `scoreGrid`, `acceptedGrid`, `posteriorScore` and `inPosterior`, which throw an error for a scattered sample. `runSensitivity` always interpolates, so it throws an error for a scattered sample.
 
     **Two branches, one cost.** The posterior and the sensitivity analysis both start from the same profiles. The CM runs, the SM fits and the profiles are done once, and either branch, or both, follows without further CM runs.
 

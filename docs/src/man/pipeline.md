@@ -229,7 +229,7 @@ round.(sensitivity_S1(early); digits = 3), round.(sensitivity_ST(early); digits 
 ```
 
 !!! tierdev
-    `runSensitivity(method, problem, ...)` takes the SM, the times and the conditions from `problem` and ignores its prior and loss. `outputFn` receives the `[n_times × n_outputs]` prediction matrix and must return a vector. `rng` is passed to `sampleSMParametersInBounds` and not to `GlobalSensitivity.gsa`, which draws from `Random.default_rng()`. For `Morris`, `sensitivity_S1` returns the mean absolute elementary effects and `sensitivity_ST` returns `nothing`.
+    `runSensitivity(method, problem, ...)` takes the SM, the times and the conditions from `problem` and ignores its prior and loss. `outputFn` receives the SM prediction, a matrix `[n_times × n_variables]`, and must return a vector. `rng` is passed to `sampleSMParametersInBounds` and not to `GlobalSensitivity.gsa`, which draws from `Random.default_rng()`. For `Morris`, `sensitivity_S1` returns the mean absolute elementary effects and `sensitivity_ST` returns `nothing`.
 
 ## Where next
 
@@ -243,7 +243,7 @@ round.(sensitivity_S1(early); digits = 3), round.(sensitivity_ST(early); digits 
 | The same pipeline with plots | [SmoreExamples.jl](https://drbergman-lab.github.io/SmoreExamples.jl/stable/) |
 
 !!! tierdev
-    Documenter runs this page at every build with the registered versions of SmoreBase.jl, SmoreFit.jl and SmoreGSA.jl that `docs/Project.toml` resolves to. A change to a name or keyword used here, in any of the three packages, fails the documentation build of Smore.jl, which is how this page stays true.
+    Documenter.jl runs this page at every build with the registered versions of SmoreBase.jl, SmoreFit.jl and SmoreGSA.jl that `docs/Project.toml` resolves to. A change to a name or keyword used here, in any of the three packages, fails the documentation build of Smore.jl, which is how this page stays true.
 
 !!! tierjournal "2026-12-07 — One end-to-end example, run at build time"
     Decided: this page is the single end-to-end example of the Smore family, and it is run

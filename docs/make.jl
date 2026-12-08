@@ -1,7 +1,7 @@
 using Smore
 using Documenter
 
-include("journal.jl")     # regenerates docs/src/dev/journal.md, checks tier order
+include("tiercheck.jl")   # warns when tier blocks are out of order or unknown
 include("reexports.jl")   # reexportTable, used by docs/src/api.md; checks the re-exports
 
 DocMeta.setdocmeta!(Smore, :DocTestSetup, :(using Smore); recursive=true)
@@ -25,7 +25,6 @@ makedocs(;
         "API reference" => "api.md",
         "Developers" => [
             "Architecture" => "dev/architecture.md",
-            "Journal" => "dev/journal.md",
         ],
     ],
     checkdocs=:exports,

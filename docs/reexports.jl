@@ -21,23 +21,32 @@ function _reexportKind(x)
 end
 
 # Which package's manual documents the name: the module that owns the object.
-function _reexportOwner(pkg::Module, name::Symbol)
+function _ownerModule(pkg::Module, name::Symbol)
     x = getfield(pkg, name)
-    owner = x isa Module ? x : parentmodule(x)
-    return string(Base.moduleroot(owner), ".jl")
+    return Base.moduleroot(x isa Module ? x : parentmodule(x))
+end
+_reexportOwner(pkg::Module, name::Symbol) = string(_ownerModule(pkg, name), ".jl")
+
+# The rows of `pkg`'s table: the module itself first, then its exported names, leaving out
+# a name that another of the three packages defines (it is listed under that package), so
+# that every name `using Smore` brings appears once on the page.
+function _tableNames(pkg::Module)
+    keep(name) = (owner = _ownerModule(pkg, name); owner === pkg || !(owner in REEXPORTED_PACKAGES))
+    return [nameof(pkg); filter(keep, reexportedNames(pkg))]
 end
 
 """
     reexportTable(pkg::Module) -> Markdown.MD
 
-A Markdown table with one row per name exported by `pkg`: the name, what kind of object it
-is, and the package that defines it.
+A Markdown table with one row for the module `pkg` and one per name it exports that no other
+of the three packages defines: the name, what kind of object it is, and the package that
+defines it.
 """
 function reexportTable(pkg::Module)
     io = IOBuffer()
     println(io, "| Name | Kind | Defined in |")
     println(io, "|:---|:---|:---|")
-    for name in reexportedNames(pkg)
+    for name in _tableNames(pkg)
         x = getfield(pkg, name)
         println(io, "| `", name, "` | ", _reexportKind(x), " | ", _reexportOwner(pkg, name), " |")
     end

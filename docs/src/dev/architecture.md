@@ -21,7 +21,7 @@ Where to make a change in Smore.jl, and which changes belong in another reposito
 | `.github/workflows/CompatHelper.yml` | Opens a pull request when a dependency releases a version outside `[compat]`. |
 | `.github/workflows/TagBot.yml` | Tags a release after a version is registered in the BergmanLabRegistry. |
 | `PRD.md` | The specification of the one feature here, the re-export. |
-| `AGENTS.md`, `CLAUDE.md` | Commands and invariants; workflow rules. |
+| `AGENTS.md` | Commands, invariants and workflow rules for coding agents. |
 
 Function, type and model code does not live here. It belongs in SmoreBase.jl, SmoreFit.jl or SmoreGSA.jl; worked examples and model-specific code belong in SmoreExamples.jl.
 

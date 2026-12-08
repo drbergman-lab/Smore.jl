@@ -112,13 +112,6 @@ Each row is an object that one step makes and a later step takes.
 
     Both downstream packages call the unexported `SmoreBase._buildBoundsInterpolant(cm_sample, lb_table, ub_table, interp)`. A combination other than `GridCMSample` with `LinearCIInterp` throws there. An open CI side enters the tables as a number: in SmoreFit.jl the edge of the profile range, in SmoreGSA.jl the edge of the SM prior range. The two differ only when the profiles were run with `ProfileLikelihood(bounds = ...)`.
 
-!!! tierjournal "2026-07-02 — Pipeline overview belongs to Smore.jl, not to one notebook"
-    Decided: the table of pipeline stages, with the package and names for each, lives in
-    this site. It was first written as the closing table of the `cm_posterior_pipeline.jl`
-    notebook in SmoreExamples.jl, but it describes the pipeline as a whole
-    (pull request #9). A review of that pull request renamed the column "Function" to
-    "API", because `SMFitProblem` is a type.
-
 ## SmoreExamples.jl: runnable notebooks
 
 SmoreExamples.jl bundles Pluto notebooks that work through the pipeline with plots; it is installed separately (`pkg> add SmoreExamples`).

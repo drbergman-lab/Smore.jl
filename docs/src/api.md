@@ -23,17 +23,6 @@ Smore
 
     Documenter.jl's `checkdocs = :exports` reads the docstrings stored in the modules listed in `makedocs(modules = ...)`, here only `Smore`. It therefore checks that the `Smore` docstring appears on this page, and it does not look at the docstrings of re-exported names, which are stored in the packages that define them. Whether each of those has a docstring is checked by the same setting in the documentation build of its own package.
 
-!!! tierjournal "2026-07-02 — No copy of the sub-packages' specifications in this repository"
-    Decided: `PRD.md` in this repository was cut down to the re-export feature and a table
-    of links to each package's own `PRD.md`. It had carried a full copy of every package's
-    specification, which still described `custom_error_fn`, `ParameterBounds` and a Makie
-    extension after all three were gone from the packages.
-    Rejected: keeping a short summary of each feature here. A summary detailed enough to be
-    useful goes stale the same way.
-    The same day the README's copy of each package's implementation checklist was replaced
-    by links, for the same reason. This page follows the rule: it lists names and links to
-    the docstrings, and copies none of them.
-
 ## From SmoreBase.jl
 
 Docstrings: [SmoreBase.jl API reference](https://drbergman-lab.github.io/SmoreBase.jl/stable/api/).

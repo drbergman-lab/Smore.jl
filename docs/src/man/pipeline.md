@@ -149,12 +149,6 @@ round.(scoreGrid(post); digits = 2)
 !!! tierdev
     `buildPosterior(sm, data, uq_results, cm_sample)` builds `SMFitProblem(sm, data, uq_results[1].fit_result.prior; loss)` and calls the method that takes a problem; pass a problem yourself to use another prior for the data. The data-side profile uses `profile_options = ProfileLikelihood()`, 50 points, whatever settings the CM-side profiles used.
 
-!!! tierjournal "2026-11-12 — Smore.jl 0.7.0 takes SmoreFit.jl 0.6, whose default box score is the Jaccard index"
-    SmoreFit.jl 0.6 changed the default `box_score` of the `:box_overlap` bridge from
-    `:data_normalized` to `:jaccard`, so default scores changed for every caller. Smore.jl
-    re-exports SmoreFit.jl, so its compat entry moved to 0.6 with a breaking release of its
-    own, 0.7.0 (pull request #14).
-
 ### A stricter posterior
 
 Add the identifiability gate and set the acceptance threshold to the elbow threshold of the scores.
@@ -244,10 +238,3 @@ round.(sensitivity_S1(early); digits = 3), round.(sensitivity_ST(early); digits 
 
 !!! tierdev
     Documenter.jl runs this page at every build with the registered versions of SmoreBase.jl, SmoreFit.jl and SmoreGSA.jl that `docs/Project.toml` resolves to. A change to a name or keyword used here, in any of the three packages, fails the documentation build of Smore.jl, which is how this page stays true.
-
-!!! tierjournal "2026-12-07 — One end-to-end example, run at build time"
-    Decided: this page is the single end-to-end example of the Smore family, and it is run
-    by Documenter (`@example`) with `using Smore` against the registered versions of the
-    three packages, never against development copies. The SM is logistic growth as an
-    `ODESurrogateModel`, the running example shared by all five documentation sites.
-    `OrdinaryDiffEq` was added to `docs/Project.toml` for it.

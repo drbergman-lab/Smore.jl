@@ -10,7 +10,7 @@ CurrentModule = Smore
     The tables below list every re-exported name by package, each once, starting with the package's module. They are read from the loaded packages when this site is built, so they match the versions the site was built with. The docstring of each name is on the API page of its own package, linked under each heading, and at the REPL (`?fitSurrogate`).
 
 !!! tierfull
-    Smore.jl defines no functions or types, so this page holds one docstring, that of the module. A name in the tables behaves exactly as it does when its own package is loaded directly: `Smore.fitSurrogate` and `SmoreBase.fitSurrogate` are the same function.
+    This page holds one docstring, that of the module, because every other name comes from one of the three packages. A name in the tables behaves exactly as it does when its own package is loaded directly: `Smore.fitSurrogate` and `SmoreBase.fitSurrogate` are the same function.
 
     The three modules are exported as well. After `using Smore`, a name that a package does not export is reached through its module, for example `SmoreFit.gateScores`.
 

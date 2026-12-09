@@ -17,7 +17,7 @@ The pipeline: CM output and data → fit the SM (SmoreBase.jl) → profile the S
 | [SmoreFit.jl](https://github.com/drbergman-lab/SmoreFit.jl) | Finds the CM parameter sets that agree with real-world data | [docs](https://drbergman-lab.github.io/SmoreFit.jl/stable/) |
 | [SmoreGSA.jl](https://github.com/drbergman-lab/SmoreGSA.jl) | Global sensitivity analysis of the CM output with respect to the CM parameters | [docs](https://drbergman-lab.github.io/SmoreGSA.jl/stable/) |
 
-Smore.jl defines no functions of its own. Each of the three packages is registered and can be installed alone.
+Every function and type that `using Smore` brings comes from one of the three packages, and each of them is registered and can be installed alone.
 
 ## Installation
 
@@ -86,10 +86,10 @@ The [end-to-end pipeline](https://drbergman-lab.github.io/Smore.jl/stable/man/pi
 
 ## Roadmap
 
-Smore.jl has no pipeline features of its own beyond loading the three packages (see [PRD.md](PRD.md)). Each package lists what remains to be built:
+Smore.jl loads the three packages together (see [PRD.md](PRD.md)); new features are planned in the packages themselves:
 
-| Package | What remains |
+| Package | Planned work |
 |---|---|
 | SmoreBase.jl | [Roadmap in the SmoreBase.jl README](https://github.com/drbergman-lab/SmoreBase.jl#roadmap) |
 | SmoreFit.jl | [Roadmap in the SmoreFit.jl README](https://github.com/drbergman-lab/SmoreFit.jl#roadmap) |
-| SmoreGSA.jl | [What is not implemented yet](https://drbergman-lab.github.io/SmoreGSA.jl/stable/man/status/), in the SmoreGSA.jl documentation |
+| SmoreGSA.jl | [What SmoreGSA.jl covers today and what is planned](https://drbergman-lab.github.io/SmoreGSA.jl/stable/man/status/), in the SmoreGSA.jl documentation |

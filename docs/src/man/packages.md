@@ -70,7 +70,7 @@ SmoreGSA.jl uses the SM in place of the CM in a global sensitivity analysis of t
 |:---|:---|:---|
 | Run a sensitivity analysis | `runSensitivity`, `EFAST`, `Morris`, `SensitivityResult`, `sensitivity_S1`, `sensitivity_ST` | [Sensitivity](https://drbergman-lab.github.io/SmoreGSA.jl/stable/man/sensitivity/) |
 | How CI bounds are interpolated between CM parameter sets | `LinearCIInterp` | [CI interpolation](https://drbergman-lab.github.io/SmoreGSA.jl/stable/man/ci_interpolation/) |
-| What is not implemented yet | | [Status](https://drbergman-lab.github.io/SmoreGSA.jl/stable/man/status/) |
+| See what is covered today and what is planned | | [Status](https://drbergman-lab.github.io/SmoreGSA.jl/stable/man/status/) |
 | Plot the indices | | [Plotting](https://drbergman-lab.github.io/SmoreGSA.jl/stable/ext/plotting/) |
 
 !!! tierbrief
@@ -103,7 +103,7 @@ Each row is an object that one step makes and a later step takes.
 !!! tierfull
     **Order of CM parameter sets.** A `GridCMSample` built from one vector per CM parameter lists every combination as a row of `cm_sample.params`, with the first CM parameter varying fastest. Fill the CM parameter set dimension of `CMData` in that same row order. Then the fitted parameters, the profiles, and the scores of the posterior are all in that order too.
 
-    **Grid or scattered.** Both `buildPosterior` and `runSensitivity` take the CM parameter sets as a `GridCMSample`, a `ScatteredCMSample`, or a plain matrix, which `CMSample` turns into a grid when its rows form one. Interpolation of CI bounds between CM parameter sets is implemented for a grid with `LinearCIInterp`. `buildPosterior` scores the sampled CM parameter sets for either layout and needs the grid only for `scoreGrid`, `acceptedGrid`, `posteriorScore` and `inPosterior`, which throw an error for a scattered sample. `runSensitivity` always interpolates, so it throws an error for a scattered sample.
+    **Grid or scattered.** Both `buildPosterior` and `runSensitivity` take the CM parameter sets as a `GridCMSample`, a `ScatteredCMSample`, or a plain matrix, which `CMSample` turns into a grid when its rows form one. `buildPosterior` scores the sampled CM parameter sets in either layout. Five calls take a grid: `scoreGrid` and `acceptedGrid`, which put results on it, and `posteriorScore`, `inPosterior` and `runSensitivity`, which interpolate CI bounds between CM parameter sets, linearly (`LinearCIInterp`). With a scattered sample, `scoreGrid` and `acceptedGrid` throw an `ErrorException`, `posteriorScore` and `inPosterior` an `ArgumentError`, and `runSensitivity` an `ErrorException`. Interpolation for CM parameter sets that are not on a grid, and interpolation methods other than linear, are planned.
 
     **Two branches, one cost.** The posterior and the sensitivity analysis both start from the same profiles. The CM runs, the SM fits and the profiles are done once, and either branch, or both, follows without further CM runs.
 

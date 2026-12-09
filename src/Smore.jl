@@ -4,7 +4,8 @@
 Load the three packages of the Smore pipeline with one line: `using Smore` has the effect of
 `using SmoreBase, SmoreFit, SmoreGSA`.
 
-Smore.jl defines no functions or types of its own. It re-exports every name exported by:
+Every function and type that `using Smore` brings comes from one of these packages.
+Smore.jl re-exports every name each of them exports:
 
 - SmoreBase.jl: the objects a fit is built from (`CMData`, `ODESurrogateModel`,
   `CustomSurrogateModel`, `ParameterPrior`, `SMFitProblem`), `fitSurrogate`,

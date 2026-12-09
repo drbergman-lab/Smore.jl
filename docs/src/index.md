@@ -7,7 +7,7 @@ CurrentModule = Smore
 Smore.jl loads SmoreBase.jl, SmoreFit.jl and SmoreGSA.jl with one `using Smore`: every step from complex model (CM) output to accepted CM parameter sets.
 
 !!! tierbrief
-    A surrogate model (SM) is a small, fast model fitted to the output of a slow CM. The three packages fit the SM, measure how well its parameters are determined, and use that to say which CM parameter sets agree with data and which CM parameters matter. Smore.jl has no functions of its own: it re-exports the three packages.
+    A surrogate model (SM) is a small, fast model fitted to the output of a slow CM. The three packages fit the SM, measure how well its parameters are determined, and use that to say which CM parameter sets agree with data and which CM parameters matter. Smore.jl re-exports the three packages, so every function and type it brings comes from one of them.
 
 !!! tierfull
     A CM, such as an agent-based model, is too slow to run at the many CM parameter sets that calibration or sensitivity analysis needs. The Smore approach runs the CM at a modest number of CM parameter sets, fits an SM with a few parameters to the CM output at each one, and records how well those SM parameters are determined, as a confidence interval (CI) per SM parameter. The rest of the work happens in the space of SM parameters. Real-world data are fitted with the same SM, and a CM parameter set is accepted when its CIs agree with the data's CIs. The same CIs, interpolated between CM parameter sets, let the SM stand in for the CM in a global sensitivity analysis.

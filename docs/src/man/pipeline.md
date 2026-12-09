@@ -201,7 +201,7 @@ Use the same profiles for a global sensitivity analysis of the SM output with re
 !!! tierfull
     The prior over the CM parameters is a `ParameterPrior` like the one for the SM parameters. Its range must lie inside the grid of CM parameter sets; here it is the whole grid.
 
-    At each CM parameter set the method asks for, `runSensitivity` interpolates the CI bounds of the SM parameters, draws `n_sm_samples` (default 16) sets of SM parameters inside them, evaluates the SM, and averages the output. The default output is the value at the last time.
+    At each CM parameter point the method asks for, `runSensitivity` interpolates the CI bounds of the SM parameters, draws `n_sm_samples` (default 16) sets of SM parameters inside them, evaluates the SM, and averages the output. The default output is the value at the last time.
 
     Both the draws of SM parameters and the sensitivity method itself use random numbers. `Random.seed!` before the call makes the result repeatable. The `rng` keyword of `runSensitivity` controls only the draws of SM parameters, so passing `rng` alone does not.
 

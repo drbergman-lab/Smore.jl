@@ -6,9 +6,9 @@
     The pipeline is: complex model (CM) output and data → fit the surrogate model (SM) (SmoreBase.jl) → profile the SM parameters (SmoreBase.jl) → posterior on CM parameters (SmoreFit.jl) or sensitivity (SmoreGSA.jl). SmoreFit.jl and SmoreGSA.jl each depend on SmoreBase.jl and not on each other.
 
 !!! tierfull
-    Install Smore.jl when you want the whole pipeline. Install SmoreBase.jl with only SmoreFit.jl, or with only SmoreGSA.jl, when you need one branch: the names and their behavior are the same either way, because Smore.jl adds nothing of its own.
+    Install Smore.jl when you want the whole pipeline. Install SmoreBase.jl with only SmoreFit.jl, or with only SmoreGSA.jl, when you need one branch: the names and their behavior are the same either way, because Smore.jl re-exports them unchanged.
 
-    Julia loads by name only the packages that were added to the environment. In an environment where only `Smore` was added, `using SmoreBase` fails and `using Smore` is the line to write. It also brings the module names into scope, so `SmoreBase.name` still reaches a name that SmoreBase.jl does not export.
+    Julia loads by name only the packages that were added to the environment. In an environment where only `Smore` was added, `using Smore` is the line to write; `using SmoreBase` fails there. `using Smore` also brings the module names into scope, so `SmoreBase.name` still reaches a name that SmoreBase.jl does not export.
 
     The guides for each function live in the documentation of the package that defines it. The tables below link to them.
 
@@ -77,7 +77,7 @@ SmoreGSA.jl uses the SM in place of the CM in a global sensitivity analysis of t
     `runSensitivity` takes the SM, the profiles of all CM parameter sets, the CM parameter sets themselves and a prior over the CM parameters, and returns sensitivity indices of an SM output with respect to each CM parameter.
 
 !!! tierfull
-    A sensitivity method needs the model output at many CM parameter sets that were never simulated. At each of them `runSensitivity` interpolates the SM-parameter CI bounds from the CM parameter sets that were simulated, draws SM parameters inside the interpolated bounds, evaluates the SM, and averages the output. The default output is the value of each output variable at the last time; the `outputFn` keyword replaces it.
+    A sensitivity method needs the model output at many CM parameter points, values of the CM parameters that were never simulated. At each of them `runSensitivity` interpolates the SM-parameter CI bounds from the CM parameter sets that were simulated, draws SM parameters inside the interpolated bounds, evaluates the SM, and averages the output. The default output is the value of each output variable at the last time; the `outputFn` keyword replaces it.
 
     The CM prior is a `ParameterPrior` over the CM parameters. Its range must lie inside the grid of CM parameter sets, because CI bounds are interpolated and never extrapolated.
 
@@ -103,7 +103,7 @@ Each row is an object that one step makes and a later step takes.
 !!! tierfull
     **Order of CM parameter sets.** A `GridCMSample` built from one vector per CM parameter lists every combination as a row of `cm_sample.params`, with the first CM parameter varying fastest. Fill the CM parameter set dimension of `CMData` in that same row order. Then the fitted parameters, the profiles, and the scores of the posterior are all in that order too.
 
-    **Grid or scattered.** Both `buildPosterior` and `runSensitivity` take the CM parameter sets as a `GridCMSample`, a `ScatteredCMSample`, or a plain matrix, which `CMSample` turns into a grid when its rows form one. `buildPosterior` scores the sampled CM parameter sets in either layout. Five calls take a grid: `scoreGrid` and `acceptedGrid`, which put results on it, and `posteriorScore`, `inPosterior` and `runSensitivity`, which interpolate CI bounds between CM parameter sets, linearly (`LinearCIInterp`). With a scattered sample, `scoreGrid` and `acceptedGrid` throw an `ErrorException`, `posteriorScore` and `inPosterior` an `ArgumentError`, and `runSensitivity` an `ErrorException`. Interpolation for CM parameter sets that are not on a grid, and interpolation methods other than linear, are planned.
+    **Grid or scattered.** Both `buildPosterior` and `runSensitivity` take the CM parameter sets as a `GridCMSample`, a `ScatteredCMSample`, or a plain matrix, which `CMSample` turns into a grid when its rows form one. `buildPosterior` scores the sampled CM parameter sets in either layout. Five calls take a grid: `scoreGrid` and `acceptedGrid`, which put results on it, and `posteriorScore`, `inPosterior` and `runSensitivity`, which interpolate CI bounds between CM parameter sets, linearly (`LinearCIInterp`). Linear is the default of the `interp` keyword of `buildPosterior` and the `interpolator` keyword of `runSensitivity`; on a grid, `RBFCIInterp()` in its place throws an `ErrorException`. With a scattered sample, `scoreGrid` and `acceptedGrid` throw an `ErrorException`, `posteriorScore` and `inPosterior` an `ArgumentError`, and `runSensitivity` an `ErrorException`. Interpolation for CM parameter sets that are not on a grid, and interpolation methods other than linear, are planned.
 
     **Two branches, one cost.** The posterior and the sensitivity analysis both start from the same profiles. The CM runs, the SM fits and the profiles are done once, and either branch, or both, follows without further CM runs.
 

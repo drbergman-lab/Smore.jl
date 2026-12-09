@@ -45,7 +45,7 @@ Which versions can be installed is set by `[compat]` in `Project.toml`. That sec
 
 ## Invariants
 
-- **A breaking release of a re-exported package is a breaking release of Smore.jl.** When a `[compat]` entry for `SmoreBase`, `SmoreFit` or `SmoreGSA` moves to a new breaking version, Smore.jl's own version takes a breaking bump as well (the minor version, while below 1.0). This holds when the change arrives in a CompatHelper pull request too. If it is not done, `Pkg.update` gives users of `using Smore` changed behaviour under a version number that promises none.
+- **A breaking release of a re-exported package is a breaking release of Smore.jl.** When a `[compat]` entry for `SmoreBase`, `SmoreFit` or `SmoreGSA` moves to a new breaking version, Smore.jl's own version takes a breaking bump as well (the minor version, while below 1.0). This holds when the change arrives in a CompatHelper pull request too. If it is not done, `Pkg.update` gives users of `using Smore` changed behavior under a version number that promises none.
 - **`src/Smore.jl` has no export list.** Adding one would mean a new name in a package silently fails to appear. `docs/reexports.jl` stops the documentation build if any exported name of the three packages is missing from `Smore`.
 - **The documentation environment uses registered versions of the three packages.** Do not `Pkg.develop` them into `docs/`. The end-to-end example is evidence that the released packages work together only if it runs against the releases.
 - **`architecture.md` is the one page hidden from the sidebar below Dev depth.** The default `gates` keyword of `tierAssets`, `"dev/architecture" => :dev`, hides every sidebar link whose URL contains `/dev/architecture` while the reader is on a shallower depth (except while this page is the one being read), so the sidebar lists this page only at Dev. Any other Dev-only page needs its own entry in `gates` in `docs/make.jl`; without one it shows at every depth. A `gates` list passed there is used instead of the default, so it must include `"dev/architecture" => :dev`. Gate pages, never the `dev` directory: Documenter.jl deploys the development version of the site under a URL that also contains `/dev/`, so a gate `"dev" => :dev` would hide every page of that version.
@@ -60,7 +60,7 @@ Which versions can be installed is set by `[compat]` in `Project.toml`. That sec
 julia --project=. -e 'using Pkg; Pkg.test()'
 ```
 
-The suite is one test set, `"Smore"` in `test/runtests.jl`, so there is no smaller unit to run. It checks that `Smore` is a module and that `SmoreBase`, `SmoreFit` and `SmoreGSA` are defined in it. The behaviour of the re-exported functions is tested in the packages that define them.
+The suite is one test set, `"Smore"` in `test/runtests.jl`, so there is no smaller unit to run. It checks that `Smore` is a module and that `SmoreBase`, `SmoreFit` and `SmoreGSA` are defined in it. The behavior of the re-exported functions is tested in the packages that define them.
 
 ## Documentation build
 

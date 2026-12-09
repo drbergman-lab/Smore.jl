@@ -6,7 +6,7 @@
     The pipeline is: complex model (CM) output and data → fit the surrogate model (SM) (SmoreBase.jl) → profile the SM parameters (SmoreBase.jl) → posterior on CM parameters (SmoreFit.jl) or sensitivity (SmoreGSA.jl). SmoreFit.jl and SmoreGSA.jl each depend on SmoreBase.jl and not on each other.
 
 !!! tierfull
-    Install Smore.jl when you want the whole pipeline. Install SmoreBase.jl with only SmoreFit.jl, or with only SmoreGSA.jl, when you need one branch: the names and their behaviour are the same either way, because Smore.jl adds nothing of its own.
+    Install Smore.jl when you want the whole pipeline. Install SmoreBase.jl with only SmoreFit.jl, or with only SmoreGSA.jl, when you need one branch: the names and their behavior are the same either way, because Smore.jl adds nothing of its own.
 
     Julia loads by name only the packages that were added to the environment. In an environment where only `Smore` was added, `using SmoreBase` fails and `using Smore` is the line to write. It also brings the module names into scope, so `SmoreBase.name` still reaches a name that SmoreBase.jl does not export.
 

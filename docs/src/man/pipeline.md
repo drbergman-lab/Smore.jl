@@ -132,7 +132,7 @@ Compare the profiles with data to find the CM parameter sets that agree with the
 
     `scoreGrid` returns the scores on the grid, with `cm_r` along the rows and `cm_K` along the columns. The scores are highest near the CM parameter set the data came from, between the third and fourth values of each CM parameter.
 
-    Scores are informative only when the CM parameter sets are close enough together that the CIs of neighbouring ones overlap. The spacing of this grid and the SD were chosen so that they do. See [Interior queries](https://drbergman-lab.github.io/SmoreFit.jl/stable/man/interior/) in the SmoreFit.jl documentation for the note on CM sampling density.
+    Scores are informative only when the CM parameter sets are close enough together that the CIs of neighboring ones overlap. The spacing of this grid and the SD were chosen so that they do. See [Interior queries](https://drbergman-lab.github.io/SmoreFit.jl/stable/man/interior/) in the SmoreFit.jl documentation for the note on CM sampling density.
 
 ```@example pipeline
 obs_mean = [logistic(t, 0.62, 4.3) for t in times]

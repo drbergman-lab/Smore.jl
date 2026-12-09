@@ -92,4 +92,4 @@ Smore.jl loads the three packages together (see [PRD.md](PRD.md)); new features 
 |---|---|
 | SmoreBase.jl | [Roadmap in the SmoreBase.jl README](https://github.com/drbergman-lab/SmoreBase.jl#roadmap) |
 | SmoreFit.jl | [Roadmap in the SmoreFit.jl README](https://github.com/drbergman-lab/SmoreFit.jl#roadmap) |
-| SmoreGSA.jl | [What SmoreGSA.jl covers today and what is planned](https://drbergman-lab.github.io/SmoreGSA.jl/stable/man/status/), in the SmoreGSA.jl documentation |
+| SmoreGSA.jl | [Roadmap in the SmoreGSA.jl README](https://github.com/drbergman-lab/SmoreGSA.jl#roadmap) |

@@ -70,7 +70,7 @@ SmoreGSA.jl uses the SM in place of the CM in a global sensitivity analysis of t
 |:---|:---|:---|
 | Run a sensitivity analysis | `runSensitivity`, `EFAST`, `Morris`, `SensitivityResult`, `sensitivity_S1`, `sensitivity_ST` | [Sensitivity](https://drbergman-lab.github.io/SmoreGSA.jl/stable/man/sensitivity/) |
 | How CI bounds are interpolated between CM parameter sets | `LinearCIInterp` | [CI interpolation](https://drbergman-lab.github.io/SmoreGSA.jl/stable/man/ci_interpolation/) |
-| See what is covered today and what is planned | | [Status](https://drbergman-lab.github.io/SmoreGSA.jl/stable/man/status/) |
+| See what is covered today and what is planned | | [Scope and roadmap](https://drbergman-lab.github.io/SmoreGSA.jl/stable/man/status/) |
 | Plot the indices | | [Plotting](https://drbergman-lab.github.io/SmoreGSA.jl/stable/ext/plotting/) |
 
 !!! tierbrief

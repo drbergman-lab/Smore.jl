@@ -19,6 +19,7 @@ Where to make a change in Smore.jl, and which changes belong in another reposito
 | `docs/src/dev/architecture.md` | This page. |
 | `.github/workflows/CI.yml` | Tests on three Julia versions, and the `docs` job that builds and deploys this site. |
 | `.github/workflows/CompatHelper.yml` | Opens a pull request when a dependency releases a version outside `[compat]`. |
+| `.github/dependabot.yml` | Weekly pull requests for GitHub Actions versions only; Julia dependencies are CompatHelper's, because Dependabot does not read the BergmanLabRegistry. |
 | `.github/workflows/TagBot.yml` | Tags a release after a version is registered in the BergmanLabRegistry. |
 | `PRD.md` | The specification of the one feature here, the re-export. |
 | `AGENTS.md` | Commands, invariants and workflow rules for coding agents. |

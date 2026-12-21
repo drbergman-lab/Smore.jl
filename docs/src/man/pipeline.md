@@ -147,7 +147,7 @@ scoreGrid(post)
 ```
 
 !!! tierdev
-    `buildPosterior(sm, data, uq_results, cm_sample)` builds `SMFitProblem(sm, data, uq_results[1].fit_result.prior; loss)` and calls the method that takes a problem; pass a problem yourself to use another prior for the data. The data-side profile uses `profile_options = ProfileLikelihood()`, 50 points, whatever settings the CM-side profiles used.
+    `buildPosterior(sm, data, uq_results, cm_sample)` builds `SMFitProblem(sm, data, uq_results[1].prior; loss)` and calls the method that takes a problem; pass a problem yourself to use another prior for the data. The data-side profile uses `profile_options = ProfileLikelihood()`, 50 points, whatever settings the CM-side profiles used.
 
 ### A stricter posterior
 

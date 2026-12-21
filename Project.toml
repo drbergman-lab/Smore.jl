@@ -21,8 +21,3 @@ Test = "8dfed614-e22c-5e08-85e1-65c5234f0b40"
 
 [targets]
 test = ["Test"]
-
-[sources]
-SmoreBase = {url = "https://github.com/drbergman-lab/SmoreBase.jl", rev = "feature/profile-results-collection"}
-SmoreFit = {url = "https://github.com/drbergman-lab/SmoreFit.jl", rev = "feature/use-smorebase-ci-box"}
-SmoreGSA = {url = "https://github.com/drbergman-lab/SmoreGSA.jl", rev = "feature/use-smorebase-ci-box-and-prior-check"}
